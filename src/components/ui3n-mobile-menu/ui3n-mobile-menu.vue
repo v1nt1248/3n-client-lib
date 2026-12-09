@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-  import { computed } from 'vue';
+  import { computed, useSlots } from 'vue';
   import type { Ui3nMobileMenuProps, Ui3nMobileMenuEmits, Ui3nMobileMenuSlots } from './types';
   import Ui3nButton from '../ui3n-button/ui3n-button.vue';
 
@@ -8,6 +8,10 @@
   });
   const emits = defineEmits<Ui3nMobileMenuEmits>();
   defineSlots<Ui3nMobileMenuSlots>();
+
+  const slots = useSlots();
+
+  const hasCustomTrigger = computed(() => !!slots.trigger);
 
   const inlineStyles = computed(() => {
     const numericWidth = !isNaN(Number(props.width));
@@ -25,6 +29,19 @@
   function toggleMenu() {
     emits('update:modelValue', !props.modelValue);
   }
+
+  function onTriggerKeydown(event: KeyboardEvent) {
+    if (!hasCustomTrigger.value) {
+      return;
+    }
+
+    if (event.key !== 'Enter' && event.key !== ' ') {
+      return;
+    }
+
+    event.preventDefault();
+    toggleMenu();
+  }
 </script>
 
 <template>
@@ -33,16 +50,25 @@
     :class="$style.ui3nMobileMenu"
     :style="inlineStyles"
   >
-    <ui3n-button
+    <div
       v-if="!modelValue"
-      type="icon"
-      :class="$style.menuButton"
-      color="var(--color-bg-block-primary-default)"
-      icon="round-menu"
-      icon-color="var(--color-icon-block-primary-default)"
-      icon-size="32"
+      :class="$style.menuTrigger"
+      :role="hasCustomTrigger ? 'button' : undefined"
+      :tabindex="hasCustomTrigger ? 0 : undefined"
       @click.stop.prevent="toggleMenu"
-    />
+      @keydown="onTriggerKeydown"
+    >
+      <slot name="trigger">
+        <ui3n-button
+          type="icon"
+          :class="$style.menuButton"
+          color="var(--color-bg-block-primary-default)"
+          icon="round-menu"
+          icon-color="var(--color-icon-block-primary-default)"
+          icon-size="32"
+        />
+      </slot>
+    </div>
 
     <transition name="slide-fade">
       <div
@@ -161,6 +187,10 @@
   .appMenuFooter {
     position: relative;
     width: 100%;
+  }
+
+  .menuTrigger {
+    display: inline-block;
   }
 
   .menuButton {
