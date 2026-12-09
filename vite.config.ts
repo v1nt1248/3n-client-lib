@@ -4,7 +4,7 @@ import dts from 'vite-plugin-dts';
 import vueDevTools from 'vite-plugin-vue-devtools';
 import { viteStaticCopy } from 'vite-plugin-static-copy';
 import { resolve } from 'node:path';
-import pkg from './package.json' assert { type: 'json' };
+import pkg from './package.json' with { type: 'json' };
 
 export default defineConfig({
   plugins: [

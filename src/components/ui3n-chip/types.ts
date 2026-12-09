@@ -58,6 +58,9 @@ export interface Ui3nChipEmits {
    * Called when chip is closed
    */
   (event: 'close'): void;
+  /**
+   * Called when the chip is clicked
+   */
   (event: 'click', value: MouseEvent): void;
 }
 

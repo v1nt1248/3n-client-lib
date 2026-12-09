@@ -13,12 +13,19 @@
   }));
 
   const isMenuOpen = ref(false);
+  const isMenuOpenRight = ref(false);
   const selectItem = ref<Ui3nMobileMenuItemBase>(addMenu[0]);
 
   function selectMenuItem(menuItem: Ui3nMobileMenuItemBase) {
     selectItem.value = menuItem;
     isMenuOpen.value = false;
     alert(`Selected menu : ${menuItem}`);
+  }
+
+  function selectMenuItemRight(menuItem: Ui3nMobileMenuItemBase) {
+    selectItem.value = menuItem;
+    isMenuOpenRight.value = false;
+    alert(`Selected menu (right) : ${menuItem}`);
   }
 
   function checkSelectedMenu(selected: Ui3nMobileMenuItemBase) {
@@ -28,50 +35,118 @@
 
 <template>
   <demo-layout title="Ui3nMobileMenu">
-    <ui3n-mobile-menu
-      v-model="isMenuOpen"
-      width="300px"
-      with-blur
-    >
-      <template #header>
-        <div class="userData">
-          <ui3n-icon
-            icon="round-person"
-            color="var(--color-icon-control-accent-default)"
-            size="32"
-          />
+    <div class="menus">
+      <div class="menuCell">
+        <span class="menuCellLabel">side: left (default)</span>
+        <ui3n-mobile-menu
+          v-model="isMenuOpen"
+          width="300px"
+          with-blur
+        >
+          <template #header>
+            <div class="userData">
+              <ui3n-icon
+                icon="round-person"
+                color="var(--color-icon-control-accent-default)"
+                size="32"
+              />
 
-          <div class="info">
-            <div class="user">usertest@sample.com <br /></div>
+              <div class="info">
+                <div class="user">usertest@sample.com <br /></div>
 
-            <div class="status">
-              Status:
-              <span class="ok">online</span>
+                <div class="status">
+                  Status:
+                  <span class="ok">online</span>
+                </div>
+              </div>
             </div>
-          </div>
-        </div>
-      </template>
+          </template>
 
-      <template #menuBody>
-        <div class="menuBody">
-          <ui3n-mobile-menu-item
-            v-for="item in addMenu"
-            :key="item.id"
-            :item="item"
-            :isActive="checkSelectedMenu(item)"
-            @select-item="selectMenuItem"
-          />
-        </div>
-      </template>
+          <template #menuBody>
+            <div class="menuBody">
+              <ui3n-mobile-menu-item
+                v-for="item in addMenu"
+                :key="item.id"
+                :item="item"
+                :isActive="checkSelectedMenu(item)"
+                @select-item="selectMenuItem"
+              />
+            </div>
+          </template>
 
-      <template #footer>
-        <div class="footer">-- Sample Footer Content --</div>
-      </template>
-    </ui3n-mobile-menu>
+          <template #footer>
+            <div class="footer">-- Sample Footer Content --</div>
+          </template>
+        </ui3n-mobile-menu>
+      </div>
+
+      <div class="menuCell">
+        <span class="menuCellLabel">side: right</span>
+        <ui3n-mobile-menu
+          v-model="isMenuOpenRight"
+          side="right"
+          width="300px"
+          with-blur
+        >
+          <template #header>
+            <div class="userData">
+              <ui3n-icon
+                icon="round-person"
+                color="var(--color-icon-control-accent-default)"
+                size="32"
+              />
+
+              <div class="info">
+                <div class="user">usertest@sample.com <br /></div>
+
+                <div class="status">
+                  Status:
+                  <span class="ok">online</span>
+                </div>
+              </div>
+            </div>
+          </template>
+
+          <template #menuBody>
+            <div class="menuBody">
+              <ui3n-mobile-menu-item
+                v-for="item in addMenu"
+                :key="item.id"
+                :item="item"
+                :isActive="checkSelectedMenu(item)"
+                @select-item="selectMenuItemRight"
+              />
+            </div>
+          </template>
+
+          <template #footer>
+            <div class="footer">-- Right Side Menu Footer --</div>
+          </template>
+        </ui3n-mobile-menu>
+      </div>
+    </div>
   </demo-layout>
 </template>
 
 <style scoped>
+  .menus {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--spacing-s);
+  }
+
+  .menuCell {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-s);
+  }
+
+  .menuCellLabel {
+    font-size: var(--font-12);
+    color: var(--color-text-control-secondary-default);
+  }
+
   .userData {
     display: flex;
     width: 100%;

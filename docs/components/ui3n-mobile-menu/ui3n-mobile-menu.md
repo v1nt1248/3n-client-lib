@@ -5,6 +5,8 @@
   import MenuExample01Raw from './Example01.vue?raw';
   import MenuExample02 from './Example02.vue';
   import MenuExample02Raw from './Example02.vue?raw';
+  import MenuExample03 from './Example03.vue';
+  import MenuExample03Raw from './Example03.vue?raw';
 
   import ItemExample01 from './ItemExample01.vue';
   import ItemExample01Raw from './ItemExample01.vue?raw';
@@ -58,6 +60,17 @@ Demonstrates container resizing using the `width` prop and activating an aesthet
   :code="MenuExample02Raw"
 >
   <MenuExample02></MenuExample02>
+</DemoBlock>
+
+### Right Side Drawer
+Demonstrates the `side` prop: the drawer slides in from the right edge, mirroring the panel, close button and shadow.
+
+<DemoBlock
+  title="Mobile menu opening from the right"
+  description="Right-anchored drawer activated with the side prop"
+  :code="MenuExample03Raw"
+>
+  <MenuExample03></MenuExample03>
 </DemoBlock>
 
 ### Standalone Menu Items

@@ -1,6 +1,7 @@
 import type { Ref, VNode } from 'vue';
 
 export interface Ui3nVirtualElement {
+  /** Returns the element's bounding rectangle used for positioning */
   getBoundingClientRect: () =>
     | DOMRect
     | {
@@ -13,6 +14,7 @@ export interface Ui3nVirtualElement {
         width: number;
         height: number;
       };
+  /** Optional element used as the positioning context */
   contextElement?: HTMLElement;
 }
 

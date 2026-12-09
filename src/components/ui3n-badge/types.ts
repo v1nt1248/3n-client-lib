@@ -16,6 +16,7 @@ export interface Ui3nBadgeSimpleProps {
 }
 
 export interface Ui3nBadgeSimpleEmits {
+  /** Emitted when the badge size is measured */
   (event: 'change:size', val: { width: number; height: number }): void;
 }
 
