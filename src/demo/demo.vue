@@ -1070,7 +1070,7 @@
       position: fixed;
       top: 24px;
       right: 24px;
-      z-index: 10000;
+      z-index: 1000;
       font-size: 14px;
       font-weight: 500;
     }

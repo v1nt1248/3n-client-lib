@@ -10,15 +10,22 @@ export type Ui3nDateTimePickerSize = 'regular' | 'large';
 export type Ui3nDateFormat = 'YYYY-MM-DD' | 'MM.DD.YYYY' | 'DD.MM.YYYY';
 
 export interface Ui3nTimePickerFieldProps {
+  /** Component size */
   size?: Ui3nDateTimePickerSize;
+  /** Time values available in the field */
   items: { id: string; value: string }[];
+  /** Transforms a value for display */
   selectionTransform?: (value: string) => string;
+  /** Whether the field is disabled */
   disabled?: boolean;
 }
 
 export interface Ui3nDatePickerFieldProps {
+  /** Component size */
   size?: Ui3nDateTimePickerSize;
+  /** Date values available in the field */
   items: { id: string; value: string; label: string }[];
+  /** Whether the field is disabled */
   disabled?: boolean;
 }
 
@@ -155,12 +162,35 @@ export interface Ui3nCalendarProps {
   year: number;
   /** Displayed month, 1 - 12 */
   month: number;
+  /**
+   * Component size
+   * @default 'regular'
+   */
   size?: Ui3nDateTimePickerSize;
+  /**
+   * Localized weekday labels
+   * @default {}
+   */
   localeConfig?: Partial<Ui3nDateTimeLocaleConfig['days']>;
+  /**
+   * First day of the week: 0 (Sunday) or 1 (Monday)
+   * @default 1
+   */
   firstDayOfWeek?: 0 | 1;
+  /**
+   * Whether to highlight Saturdays and Sundays
+   * @default false
+   */
   highlightWeekends?: boolean;
-  /** ISO dates to disable (`YYYY-MM-DD`) */
+  /**
+   * ISO dates to disable (`YYYY-MM-DD`)
+   * @default []
+   */
   disabledDays?: string[];
+  /**
+   * Whether the calendar is disabled
+   * @default false
+   */
   disabled?: boolean;
   /**
    * Hides the weekday header and the days of adjacent months; the days of the
@@ -172,6 +202,7 @@ export interface Ui3nCalendarProps {
 }
 
 export interface Ui3nCalendarEmits {
+  /** Emitted when the selected day changes */
   (ev: 'update:modelValue', value: string): void;
 }
 

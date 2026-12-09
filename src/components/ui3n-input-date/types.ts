@@ -9,17 +9,47 @@ import type { Ref } from 'vue';
 export interface Ui3nInputDateProps {
   /** Root element id */
   id?: string;
+  /** Input label */
   label?: string;
+  /** Input placeholder */
   placeholder?: string;
+  /**
+   * Whether the input shows a clear button
+   * @default false
+   */
   clearable?: boolean;
+  /**
+   * Whether the input is focused on mount
+   * @default false
+   */
   autofocus?: boolean;
+  /**
+   * Whether the input is readonly
+   * @default false
+   */
   readonly?: boolean;
+  /** HTML name attribute for form submission */
   name?: string;
+  /** Validation rules */
   rules?: Array<(v: unknown) => boolean | string>;
+  /**
+   * Whether to validate on startup
+   * @default false
+   */
   validateAtStartup?: boolean;
+  /**
+   * Whether to hide the bottom space reserved for the validation message
+   * @default false
+   */
   hideBottomSpace?: boolean;
+  /** Validation display state mode */
   displayStateMode?: 'error' | 'success';
+  /**
+   * Whether to display the validation state with an icon
+   * @default false
+   */
   displayStateWithIcon?: boolean;
+  /** Validation state message */
   displayStateMessage?: string;
   /**
    * Component size
@@ -82,17 +112,29 @@ export interface Ui3nInputDateProps {
 }
 
 export interface Ui3nInputDateEmits {
+  /** Emitted when the input element is initialized */
   (event: 'init', value: HTMLInputElement): void;
+  /** Emitted when the date picker is opened */
   (event: 'open-picker'): void;
+  /** Emitted when the date picker is closed */
   (event: 'close-picker'): void;
+  /** Emitted on every typed/changed input value */
   (event: 'input', value: string): void;
+  /** Emitted when a key is pressed */
   (event: 'keydown', value: KeyboardEvent): void;
+  /** Emitted when the input is focused */
   (event: 'focus', value: Event): void;
+  /** Emitted when the input loses focus */
   (event: 'blur', value: Event): void;
+  /** Emitted when the value is cleared */
   (event: 'clear'): void;
+  /** Emitted when the committed value changes */
   (event: 'change', value: string): void;
+  /** Emitted when the validation status updates */
   (event: 'update:valid', value: boolean): void;
+  /** Emitted when the model value updates */
   (event: 'update:modelValue', value: Date | null): void;
+  /** Emitted when the "without year" mode toggles */
   (event: 'update:withoutYear', value: boolean): void;
 }
 
