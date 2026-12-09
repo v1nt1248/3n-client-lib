@@ -3,7 +3,9 @@
   import type { Ui3nMobileMenuProps, Ui3nMobileMenuEmits, Ui3nMobileMenuSlots } from './types';
   import Ui3nButton from '../ui3n-button/ui3n-button.vue';
 
-  const props = defineProps<Ui3nMobileMenuProps>();
+  const props = withDefaults(defineProps<Ui3nMobileMenuProps>(), {
+    side: 'left',
+  });
   const emits = defineEmits<Ui3nMobileMenuEmits>();
   defineSlots<Ui3nMobileMenuSlots>();
 
@@ -11,10 +13,12 @@
     const numericWidth = !isNaN(Number(props.width));
     const widthStr = numericWidth ? `${props.width}px` : props.width || '240px';
     const blurStr = props.withBlur ? '2px' : '0';
+    const sideSign = props.side === 'right' ? '1' : '-1';
 
     return {
       '--ui3n-menu-width-custom': widthStr,
       '--ui3n-menu-blur-custom': blurStr,
+      '--ui3n-menu-side-sign': sideSign,
     };
   });
 
@@ -50,7 +54,7 @@
           @click="toggleMenu"
         />
 
-        <div :class="$style.menuPanel">
+        <div :class="[$style.menuPanel, side === 'right' && $style.menuPanelRight]">
           <div :class="$style.appMenu">
             <div :class="$style.appMenuHeader">
               <slot name="header" />
@@ -107,6 +111,21 @@
     align-items: flex-start;
     height: 100dvh;
     z-index: 2;
+  }
+
+  .menuPanelRight {
+    left: auto;
+    right: 0;
+    flex-direction: row-reverse;
+  }
+
+  .menuPanelRight .closeBtn {
+    margin-left: 0;
+    margin-right: 8px;
+  }
+
+  .menuPanelRight .appMenu {
+    box-shadow: -4px 0 16px var(--shadow-close);
   }
 
   .appMenu {
@@ -181,11 +200,11 @@
 
   .slide-fade-enter-from,
   .slide-fade-leave-to {
-    transform: translateX(calc(var(--_menu-width-custom) * -1));
+    transform: translateX(calc(var(--_menu-width-custom) * var(--ui3n-menu-side-sign, -1)));
     opacity: 0;
 
     div[class*='menuPanel'] {
-      transform: translateX(-100%);
+      transform: translateX(calc(100% * var(--ui3n-menu-side-sign, -1)));
     }
   }
 

@@ -8,4 +8,4 @@ minimumReleaseAgeExclude:
   - '@types/node@24.19.2'
   - '@vitejs/plugin-vue@6.0.10'
   - prettier@3.9.10
-  - sass@1.106.1
+  - sass@1.106.1 || 1.109.0
