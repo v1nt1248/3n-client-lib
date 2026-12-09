@@ -7,6 +7,8 @@
   import MenuExample02Raw from './Example02.vue?raw';
   import MenuExample03 from './Example03.vue';
   import MenuExample03Raw from './Example03.vue?raw';
+  import MenuExample04 from './Example04.vue';
+  import MenuExample04Raw from './Example04.vue?raw';
 
   import ItemExample01 from './ItemExample01.vue';
   import ItemExample01Raw from './ItemExample01.vue?raw';
@@ -71,6 +73,17 @@ Demonstrates the `side` prop: the drawer slides in from the right edge, mirrorin
   :code="MenuExample03Raw"
 >
   <MenuExample03></MenuExample03>
+</DemoBlock>
+
+### Custom Trigger
+Demonstrates the `trigger` slot: any component or HTML element can replace the default `round-menu` icon button and toggle the drawer.
+
+<DemoBlock
+  title="Mobile menu with a custom trigger"
+  description="Drawer opened from a custom button passed through the trigger slot"
+  :code="MenuExample04Raw"
+>
+  <MenuExample04></MenuExample04>
 </DemoBlock>
 
 ### Standalone Menu Items

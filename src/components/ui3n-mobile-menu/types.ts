@@ -40,6 +40,11 @@ export interface Ui3nMobileMenuEmits {
  */
 export interface Ui3nMobileMenuSlots {
   /**
+   * Trigger slot - custom element that toggles the menu.
+   * Falls back to the default "round-menu" icon button.
+   */
+  trigger?: () => VNode;
+  /**
    * Menu Header slot - section to add custom data on top of the menu
    */
   header: () => VNode;
