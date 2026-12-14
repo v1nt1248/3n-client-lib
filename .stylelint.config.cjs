@@ -28,6 +28,14 @@ module.exports = {
       },
     ],
     'value-keyword-case': null,
+    // CSS Modules / Vue pseudo-classes; needed for plain .scss files (e.g. mixins.scss)
+    // that are included into Vue components' styles. Same list as stylelint-config-recommended-vue.
+    'selector-pseudo-class-no-unknown': [
+      true,
+      {
+        ignorePseudoClasses: ['deep', 'global', 'slotted'],
+      },
+    ],
     'at-rule-no-unknown': [
       true,
       {
