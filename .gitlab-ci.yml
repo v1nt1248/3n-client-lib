@@ -4,11 +4,19 @@ stages:
   - publish
 
 
+# Installs the pnpm version pinned in package.json "packageManager",
+# so CI always uses the same pnpm as local development.
+.pnpm:
+  image: deno_node-24_pnpm-12.6.0
+  before_script:
+    - npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+    - pnpm --version
+
+
 prep:
   stage: prep
-  image: deno_node-22_pnpm-10.18.3
+  extends: .pnpm
   script:
-    - npm install -g pnpm@11.18.0
     - pnpm i --frozen-lockfile
   artifacts:
     paths:
@@ -18,7 +26,7 @@ prep:
 
 build module:
   stage: build
-  image: deno_node-22_pnpm-10.18.3
+  extends: .pnpm
   needs:
     - prep
   script:
@@ -31,7 +39,7 @@ build module:
 
 build docs:
   stage: build
-  image: deno_node-22_pnpm-10.18.3
+  extends: .pnpm
   needs:
     - prep
   script:
@@ -54,7 +62,7 @@ publish docs:
 
 publish to npm:
   stage: publish
-  image: deno_node-22_pnpm-10.18.3
+  extends: .pnpm
   needs:
     - prep
     - build module
