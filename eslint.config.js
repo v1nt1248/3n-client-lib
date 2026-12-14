@@ -44,7 +44,6 @@ export default [
       'no-debugger': 'off',
       'no-undef': 'off',
       'default-case': ['error'],
-      'import/prefer-default-export': 'off',
       'lines-between-class-members': 'off',
       'no-param-reassign': 'off',
       'no-return-assign': 'off',
