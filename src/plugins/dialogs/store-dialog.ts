@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { markRaw } from 'vue';
 import type { Component, Ref } from 'vue';
 import type { ExtractComponentProps } from '../../types';
 import type { Ui3nDialogEvent } from '../../components/ui3n-dialog/types';
@@ -21,11 +22,11 @@ export function storeDialogs(context: any): {
   const { $dialog } = globalProperties;
 
   return {
-    $dialogs: {
+    $dialogs: markRaw({
       open: $dialog.$openDialog,
       close: $dialog.$closeDialog,
       closeAll: $dialog.$closeDialogs,
       dialogStack: $dialog.dialogStack,
-    },
+    }),
   };
 }
