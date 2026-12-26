@@ -11,7 +11,7 @@ import Layout from './Layout.vue';
 import ComponentDoc from './components/ComponentDoc.vue';
 import DemoBlock from './components/DemoBlock.vue';
 
-import { dialogs, notifications, theme, tooltips } from '../../../src/plugins/index';
+import { bottomPanels, dialogs, notifications, theme, tooltips } from '../../../src/plugins/index';
 
 import Ui3nClickOutside from '../../../src/directives/ui3n-click-outside';
 import Ui3nHtml from '../../../src/directives/ui3n-html';
@@ -31,6 +31,8 @@ import Ui3nChip from '../../../src/components/ui3n-chip/ui3n-chip.vue';
 import Ui3nDatePicker from '../../../src/components/ui3n-date-time/ui3n-date-picker.vue';
 import Ui3nDialogProvider from '../../../src/components/ui3n-dialog/ui3n-dialog-provider.vue';
 import Ui3nDialog from '../../../src/components/ui3n-dialog/ui3n-dialog.vue';
+import Ui3nBottomPanelProvider from '../../../src/components/ui3n-bottom-panel/ui3n-bottom-panel-provider.vue';
+import Ui3nBottomPanel from '../../../src/components/ui3n-bottom-panel/ui3n-bottom-panel.vue';
 import Ui3nDropFiles from '../../../src/components/ui3n-drop-files/ui3n-drop-files.vue';
 import Ui3nEditable from '../../../src/components/ui3n-editable/ui3n-editable.vue';
 import Ui3nContentEditable from '../../../src/components/ui3n-editable/ui3n-content-editable.vue';
@@ -72,6 +74,7 @@ export default {
 
     app.use(pinia);
     app.use(dialogs);
+    app.use(bottomPanels);
     app.use(notifications);
     app.use(tooltips);
     app.use(theme, {
@@ -106,6 +109,8 @@ export default {
     app.component('Ui3nDatePicker', Ui3nDatePicker);
     app.component('Ui3nDialogProvider', Ui3nDialogProvider);
     app.component('Ui3nDialog', Ui3nDialog);
+    app.component('Ui3nBottomPanelProvider', Ui3nBottomPanelProvider);
+    app.component('Ui3nBottomPanel', Ui3nBottomPanel);
     app.component('Ui3nDropFiles', Ui3nDropFiles);
     app.component('Ui3nEditable', Ui3nEditable);
     app.component('Ui3nContentEditable', Ui3nContentEditable);

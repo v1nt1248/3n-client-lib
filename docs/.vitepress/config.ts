@@ -73,6 +73,7 @@ export default defineConfig({
         items: [
           { text: 'Ui3nAutocomplete', link: '/components/ui3n-autocomplete/ui3n-autocomplete' },
           { text: 'Ui3nBadge', link: '/components/ui3n-badge/ui3n-badge' },
+          { text: 'Ui3nBottomPanel', link: '/components/ui3n-bottom-panel/ui3n-bottom-panel' },
           { text: 'Ui3nBreadcrumbs', link: '/components/ui3n-breadcrumbs/ui3n-breadcrumbs' },
           { text: 'Ui3nButton', link: '/components/ui3n-button/ui3n-button' },
           { text: 'Ui3nCheckbox', link: '/components/ui3n-checkbox/ui3n-checkbox' },

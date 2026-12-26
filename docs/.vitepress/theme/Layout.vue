@@ -22,6 +22,7 @@
 
     <template #layout-bottom>
       <ui3n-dialog-provider />
+      <ui3n-bottom-panel-provider />
     </template>
   </Layout>
 </template>
