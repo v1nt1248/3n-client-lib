@@ -6,6 +6,8 @@ import type Ui3nChip from './components/ui3n-chip/ui3n-chip.vue';
 import type Ui3nCheckbox from './components/ui3n-checkbox/ui3n-checkbox.vue';
 import type Ui3nDialog from './components/ui3n-dialog/ui3n-dialog.vue';
 import type { Ui3nDialogEvent } from './components/ui3n-dialog/types';
+import type Ui3nBottomPanel from './components/ui3n-bottom-panel/ui3n-bottom-panel.vue';
+import type Ui3nBottomPanelProvider from './components/ui3n-bottom-panel/ui3n-bottom-panel-provider.vue';
 import type Ui3nDropFiles from './components/ui3n-drop-files/ui3n-drop-files.vue';
 import type Ui3nEmoji from './components/ui3n-emoji/ui3n-emoji.vue';
 import type Ui3nIcon from './components/ui3n-icon/ui3n-icon.vue';
@@ -50,6 +52,11 @@ import type Ui3nLongPress from './directives/ui3n-long-press';
 import type { VueEventBus } from './plugins/vue-bus/types';
 import type { ExtractComponentProps } from './types/components.types';
 import type { DialogOptions } from './plugins/dialogs/types';
+import type {
+  BottomPanelOptions,
+  BottomPanelConfigProps,
+  Ui3nBottomPanelEvent,
+} from './plugins/bottom-panels/types';
 import type { TooltipsPlugin } from './plugins/tooltips/types';
 
 export * from './constants';
@@ -68,6 +75,14 @@ declare module 'vue' {
     $closeDialog: <V>(id: string, value: { event: Ui3nDialogEvent; data?: V }) => void;
     $closeDialogs: () => void;
     dialogStack: Ref<DialogOptions<any>[]>;
+    $openBottomPanel: <V>(
+      component: Component,
+      props: ExtractComponentProps<Component>,
+      panelProps?: BottomPanelConfigProps,
+    ) => Promise<{ event: Ui3nBottomPanelEvent; data?: V }>;
+    $closeBottomPanel: <V>(id: string, value?: { event: Ui3nBottomPanelEvent; data?: V }) => void;
+    $closeBottomPanels: () => void;
+    bottomPanelStack: Ref<BottomPanelOptions<any>[]>;
     $createNotice: (params: Ui3nNotificationProps) => void;
     $emitter: VueEventBus<any>;
     $tooltip: TooltipsPlugin;
@@ -82,6 +97,8 @@ declare module 'vue' {
     Ui3nCheckbox: typeof Ui3nCheckbox;
     Ui3nChip: typeof Ui3nChip;
     Ui3nDialog: typeof Ui3nDialog;
+    Ui3nBottomPanel: typeof Ui3nBottomPanel;
+    Ui3nBottomPanelProvider: typeof Ui3nBottomPanelProvider;
     Ui3nDropFiles: typeof Ui3nDropFiles;
     Ui3nEditable: typeof Ui3nEditable;
     Ui3nEmoji: typeof Ui3nEmoji;
@@ -134,6 +151,16 @@ declare module 'pinia' {
       close: <V>(id: string, value: { event: Ui3nDialogEvent; data?: V }) => void;
       closeAll: () => void;
       dialogStack: Ref<DialogOptions<any>[]>;
+    };
+    $bottomPanels: {
+      open: <V>(
+        component: Component,
+        props: ExtractComponentProps<Component>,
+        panelProps?: BottomPanelConfigProps,
+      ) => Promise<{ event: Ui3nBottomPanelEvent; data?: V }>;
+      close: <V>(id: string, value?: { event: Ui3nBottomPanelEvent; data?: V }) => void;
+      closeAll: () => void;
+      bottomPanelStack: Ref<BottomPanelOptions<any>[]>;
     };
     $createNotice: (params: Ui3nNotificationProps) => void;
     $emitter: VueEventBus<any>;

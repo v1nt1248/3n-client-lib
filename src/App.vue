@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import Ui3nDialogProvider from './components/ui3n-dialog/ui3n-dialog-provider.vue';
+  import Ui3nBottomPanelProvider from './components/ui3n-bottom-panel/ui3n-bottom-panel-provider.vue';
   import Demo from './demo/demo.vue';
 </script>
 
@@ -8,6 +9,8 @@
     <demo />
 
     <ui3n-dialog-provider />
+
+    <ui3n-bottom-panel-provider />
   </div>
 </template>
 

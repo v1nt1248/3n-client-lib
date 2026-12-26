@@ -1,5 +1,5 @@
 import { createApp } from 'vue';
-import { dialogs, notifications, vueBus, theme } from './ui3n-plugins';
+import { bottomPanels, dialogs, notifications, vueBus, theme } from './ui3n-plugins';
 import Ui3nHtml from './directives/ui3n-html';
 import Ui3nTitle from './directives/ui3n-title';
 import './assets/styles/icons.css';
@@ -12,6 +12,7 @@ import App from './App.vue';
 
 createApp(App)
   .use(dialogs)
+  .use(bottomPanels)
   .use(notifications)
   .use(vueBus)
   .use(theme, { theme: 'light' })

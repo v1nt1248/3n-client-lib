@@ -16,6 +16,7 @@
   import Ui3nMobileMenuDemo from './ui3n-mobile-menu-demo.vue';
   import Ui3nButtonDemo from './ui3n-button-demo.vue';
   import Ui3nDateTimeDemo from './ui3n-date-time-demo.vue';
+  import Ui3nBottomPanelDemo from './ui3n-bottom-panel-demo.vue';
 
   import Ui3nBadge from '../components/ui3n-badge/ui3n-badge.vue';
   import Ui3nButton from '../components/ui3n-button/ui3n-button.vue';
@@ -255,6 +256,8 @@
     </div>
 
     <ui3n-mobile-menu-demo />
+
+    <ui3n-bottom-panel-demo />
 
     <ui3n-date-time-demo />
 

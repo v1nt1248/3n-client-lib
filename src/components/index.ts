@@ -57,6 +57,13 @@ import type {
   Ui3nDialogComponentSlots,
   Ui3nDialogEvent,
 } from './ui3n-dialog/types';
+import Ui3nBottomPanel from './ui3n-bottom-panel/ui3n-bottom-panel.vue';
+import Ui3nBottomPanelProvider from './ui3n-bottom-panel/ui3n-bottom-panel-provider.vue';
+import type {
+  Ui3nBottomPanelProps,
+  Ui3nBottomPanelEmits,
+  Ui3nBottomPanelSlots,
+} from './ui3n-bottom-panel/types';
 import Ui3nMenu from './ui3n-menu/ui3n-menu.vue';
 import type {
   Ui3nVirtualElement,
@@ -258,6 +265,11 @@ export {
   Ui3nDialogComponentEmits,
   Ui3nDialogComponentSlots,
   Ui3nDialogEvent,
+  Ui3nBottomPanel,
+  Ui3nBottomPanelProvider,
+  Ui3nBottomPanelProps,
+  Ui3nBottomPanelEmits,
+  Ui3nBottomPanelSlots,
   Ui3nMenu,
   Ui3nVirtualElement,
   Ui3nMenuProps,

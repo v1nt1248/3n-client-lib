@@ -8,6 +8,7 @@ You can run the project as `pnpm dev` or `npm run dev`.
 ### Components [`@v1nt1248/3nclient-lib`]
   - Ui3nAutocomplete,
   - Ui3nBadge,
+  - Ui3nBottomPanel
   - Ui3nBreadcrumb
   - Ui3nBreadcrumbs
   - Ui3nButton

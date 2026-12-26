@@ -12,6 +12,12 @@ import {
   storeDialogs,
   type DialogOptions,
   type DialogsPlugin,
+  bottomPanels,
+  storeBottomPanels,
+  type BottomPanelsPlugin,
+  type BottomPanelOptions,
+  type BottomPanelConfigProps,
+  type Ui3nBottomPanelEvent,
   vueBus,
   storeVueBus,
   type VueBusPlugin,
@@ -29,7 +35,14 @@ import {
   type Ui3nTooltipAttachOptions,
 } from './plugins';
 import type { CbFunction, VueEventBus } from './plugins/vue-bus/types';
-import { NOTIFICATIONS_KEY, DIALOGS_KEY, VUEBUS_KEY, THEME_KEY, TOOLTIPS_KEY } from './constants';
+import {
+  NOTIFICATIONS_KEY,
+  DIALOGS_KEY,
+  BOTTOM_PANELS_KEY,
+  VUEBUS_KEY,
+  THEME_KEY,
+  TOOLTIPS_KEY,
+} from './constants';
 
 declare module 'vue' {
   interface ComponentCustomProperties {
@@ -40,6 +53,14 @@ declare module 'vue' {
     $closeDialog: <V>(id: string, value: { event: Ui3nDialogEvent; data?: V }) => void;
     $closeDialogs: () => void;
     dialogStack: Ref<DialogOptions<any>[]>;
+    $openBottomPanel: <V>(
+      component: Component,
+      props: ExtractComponentProps<Component>,
+      panelProps?: BottomPanelConfigProps,
+    ) => Promise<{ event: Ui3nBottomPanelEvent; data?: V }>;
+    $closeBottomPanel: <V>(id: string, value?: { event: Ui3nBottomPanelEvent; data?: V }) => void;
+    $closeBottomPanels: () => void;
+    bottomPanelStack: Ref<BottomPanelOptions<any>[]>;
     $createNotice: (params: Ui3nNotificationProps) => void;
     $emitter: VueEventBus<any>;
     $theme: ThemePlugin;
@@ -62,6 +83,16 @@ declare module 'pinia' {
       closeAll: () => void;
       dialogStack: Ref<DialogOptions<any>[]>;
     };
+    $bottomPanels: {
+      open: <V>(
+        component: Component,
+        props: ExtractComponentProps<Component>,
+        panelProps?: BottomPanelConfigProps,
+      ) => Promise<{ event: Ui3nBottomPanelEvent; data?: V }>;
+      close: <V>(id: string, value?: { event: Ui3nBottomPanelEvent; data?: V }) => void;
+      closeAll: () => void;
+      bottomPanelStack: Ref<BottomPanelOptions<any>[]>;
+    };
   }
 }
 
@@ -75,6 +106,13 @@ export {
   DIALOGS_KEY,
   DialogsPlugin,
   DialogOptions,
+  bottomPanels,
+  storeBottomPanels,
+  BOTTOM_PANELS_KEY,
+  BottomPanelsPlugin,
+  BottomPanelOptions,
+  BottomPanelConfigProps,
+  Ui3nBottomPanelEvent,
   vueBus,
   storeVueBus,
   VUEBUS_KEY,

@@ -3,13 +3,15 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { vueBus } from '../src/plugins/vue-bus/vue-bus';
 import { notifications } from '../src/plugins/notifications/notifications';
 import dialogs from '../src/plugins/dialogs/dialogs';
+import bottomPanels from '../src/plugins/bottom-panels/bottom-panels';
 import { theme } from '../src/plugins/theme/theme';
 import { storeVueBus } from '../src/plugins/vue-bus/store-vue-bus';
 import { storeNotifications } from '../src/plugins/notifications/store-notifications';
 import { storeDialogs } from '../src/plugins/dialogs/store-dialog';
+import { storeBottomPanels } from '../src/plugins/bottom-panels/store-bottom-panels';
 import { storeTheme } from '../src/plugins/theme/store-theme';
 import { storeTooltips } from '../src/plugins/tooltips/store-tooltips';
-import { NOTIFICATIONS_KEY, VUEBUS_KEY } from '../src/constants';
+import { BOTTOM_PANELS_KEY, NOTIFICATIONS_KEY, VUEBUS_KEY } from '../src/constants';
 
 const apps: App[] = [];
 
@@ -168,6 +170,57 @@ describe('dialogs plugin', () => {
   });
 });
 
+describe('bottomPanels plugin', () => {
+  function install() {
+    const app = makeApp();
+    app.use(bottomPanels);
+    return app.config.globalProperties.$bottomPanel;
+  }
+
+  it('pushes a panel onto the stack when opened', () => {
+    const $bottomPanel = install();
+
+    void $bottomPanel.$openBottomPanel({}, {});
+
+    expect($bottomPanel.bottomPanelStack.value).toHaveLength(1);
+    expect(typeof $bottomPanel.bottomPanelStack.value[0].id).toBe('string');
+  });
+
+  it('resolves an open panel and removes it from the stack', async () => {
+    const $bottomPanel = install();
+    const promise = $bottomPanel.$openBottomPanel({}, {});
+    const id = $bottomPanel.bottomPanelStack.value[0].id;
+    const result = { event: 'close' };
+
+    $bottomPanel.$closeBottomPanel(id, result);
+
+    await expect(promise).resolves.toEqual(result);
+    expect($bottomPanel.bottomPanelStack.value).toHaveLength(0);
+  });
+
+  it('closes all panels at once', () => {
+    const $bottomPanel = install();
+    void $bottomPanel.$openBottomPanel({}, {});
+    void $bottomPanel.$openBottomPanel({}, {});
+
+    $bottomPanel.$closeBottomPanels();
+
+    expect($bottomPanel.bottomPanelStack.value).toHaveLength(0);
+  });
+
+  it('exposes the plugin api through provide', () => {
+    const app = makeApp();
+    app.use(bottomPanels);
+
+    expect(app.runWithContext(() => inject(BOTTOM_PANELS_KEY))).toEqual({
+      $openBottomPanel: app.config.globalProperties.$bottomPanel.$openBottomPanel,
+      $closeBottomPanel: app.config.globalProperties.$bottomPanel.$closeBottomPanel,
+      $closeBottomPanels: app.config.globalProperties.$bottomPanel.$closeBottomPanels,
+      bottomPanelStack: app.config.globalProperties.$bottomPanel.bottomPanelStack,
+    });
+  });
+});
+
 describe('theme plugin', () => {
   it('applies the requested theme to the target', () => {
     const target = document.createElement('div');
@@ -255,6 +308,24 @@ describe('store helpers', () => {
         close: $dialog.$closeDialog,
         closeAll: $dialog.$closeDialogs,
         dialogStack: $dialog.dialogStack,
+      },
+    });
+  });
+
+  it('reads the bottom panels off the app context', () => {
+    const $bottomPanel = {
+      $openBottomPanel: vi.fn(),
+      $closeBottomPanel: vi.fn(),
+      $closeBottomPanels: vi.fn(),
+      bottomPanelStack: { value: [] },
+    };
+
+    expect(storeBottomPanels({ app: { config: { globalProperties: { $bottomPanel } } } })).toEqual({
+      $bottomPanels: {
+        open: $bottomPanel.$openBottomPanel,
+        close: $bottomPanel.$closeBottomPanel,
+        closeAll: $bottomPanel.$closeBottomPanels,
+        bottomPanelStack: $bottomPanel.bottomPanelStack,
       },
     });
   });
